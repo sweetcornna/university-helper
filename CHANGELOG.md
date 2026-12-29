@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.2] - 2026-12-29
+
+### Fixed
+- Debian and Ubuntu can now install the Linux package under the identifier
+  `xuedao`. The desktop launcher still displays 学道, and existing resource
+  paths and the updater signing key stay the same.
+
 ## [1.7.1] - 2026-12-29
 
 ### Fixed

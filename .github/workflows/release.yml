@@ -416,6 +416,7 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           projectPath: frontend
+          tauriScript: ${{ runner.os == 'Linux' && 'bash ../scripts/tauri_linux.sh' || '' }}
           releaseId: ${{ needs.create-release.outputs.release_id }}
           # The product name 学道 is not ASCII and GitHub strips it from asset
           # names, which used to leave files like "_1.4.6_x64.dmg" and broke the
