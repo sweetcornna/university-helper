@@ -6,13 +6,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-29
+
 ### Fixed
-- Linux AppImages use a relative `.DirIcon` link so the icon works outside
-  the build machine. The AppImage and Debian package now end in
-  `_amd64.AppImage` and `_amd64.deb`; the updater uses the same filenames.
+- Linux AppImages now link to the icon inside the package, so desktop
+  integrations can find it after installation.
+- Linux downloads are named `xuedao_1.7.1_amd64.AppImage` and
+  `xuedao_1.7.1_amd64.deb`. The updater uses the same names for the packages
+  and their signatures.
 
 ### Changed
-- Source builds now use Node.js 26 and Vite 8.
+- Source builds use Node.js 26 and Vite 8. The production server image uses
+  Python 3.13. Desktop and server dependencies have been refreshed.
 
 ## [1.7.0] - 2026-11-18
 
