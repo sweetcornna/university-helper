@@ -18,7 +18,7 @@ dev = [
     "pytest-asyncio>=1.2,<2.0",
     "pytest-cov>=4.1",
     "httpx>=0.26",
-    "ruff>=0.6",
+    "ruff==0.17.6",
     "mypy>=1.8",
     "bandit>=1.7",
 ]
@@ -38,6 +38,10 @@ line-length = 120
 target-version = "py311"
 extend-exclude = [".venv", "alembic/versions", "api"]
 
+[tool.ruff.format]
+# Leave existing string delimiters alone when upgrading the formatter.
+quote-style = "preserve"
+
 [tool.ruff.lint]
 select = [
     "E", "F", "W",   # pycodestyle + pyflakes
@@ -54,6 +58,7 @@ select = [
 ignore = [
     "E501",     # line length handled by formatter
     "PLR0913",  # too many args — common in service signatures
+    "PLR0917",  # preserve existing positional service APIs alongside PLR0913
     "PLR2004",  # magic value comparisons
     # --- Baseline for adopting ruff on a mature codebase (2026-06). Real
     # correctness issues (pyflakes F*, etc.) are fixed; the rules below are
@@ -78,7 +83,7 @@ ignore = [
     "SIM401",   # dict.get over if/else — subjective
     "RET503",   # implicit return None — subjective
     "RET504",   # unnecessary assignment before return — subjective
-    "UP038",    # isinstance(x, (A, B)) -> A | B (keep tuple form for clarity)
+    "PLC0415",  # defer optional tracing imports and avoid database import cycles
     "E402",     # module import not at top — intentional late imports (circular-dep)
 ]
 

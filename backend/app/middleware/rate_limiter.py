@@ -149,7 +149,7 @@ class RateLimiter:
 
                     if self._request_count % self.DB_CLEANUP_INTERVAL == 0:
                         cur.execute(
-                            "DELETE FROM rate_limit_counters " "WHERE window_start < %s",
+                            "DELETE FROM rate_limit_counters WHERE window_start < %s",
                             (window_start - timedelta(seconds=self.window * 2),),
                         )
             return new_count <= self.requests

@@ -38,7 +38,7 @@ class Live:
             return False
 
         # 构造时长记录请求URL（超星直播时长记录接口）
-        url = f"https://zhibo.chaoxing.com/saveTimePc?streamName={stream_name}&vdoid={vdoid}&userId={user_id}&isStart=0&t={int(time.time()*1000)}&courseId={self.course_id}"
+        url = f"https://zhibo.chaoxing.com/saveTimePc?streamName={stream_name}&vdoid={vdoid}&userId={user_id}&isStart=0&t={int(time.time() * 1000)}&courseId={self.course_id}"
 
         # 发送请求记录时长
         session = self.session_manager.get_session()

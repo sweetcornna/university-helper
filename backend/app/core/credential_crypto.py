@@ -121,7 +121,7 @@ def _build_cipher() -> _FernetCipher | _NoopCipher:
         if _is_production():
             raise CredentialCryptoError(f"{_ENV_VAR} is invalid: {exc}. Expected a urlsafe-base64 Fernet key.") from exc
         logger.warning(
-            "!!! %s is invalid (%s) — using NO-OP cipher. Credentials will be " "stored in PLAINTEXT. !!!",
+            "!!! %s is invalid (%s) — using NO-OP cipher. Credentials will be stored in PLAINTEXT. !!!",
             _ENV_VAR,
             exc,
         )

@@ -63,7 +63,7 @@ class ChaoxingMediaService:
     ) -> dict | None:
         self.rate_limiter.limit_rate(random_time=True, random_max=0.2)
         headers = gc.VIDEO_HEADERS if _type == "Video" else gc.AUDIO_HEADERS
-        info_url = f"https://mooc1.chaoxing.com/ananas/status/{job['objectid']}?" f"k={self.get_fid()}&flag=normal"
+        info_url = f"https://mooc1.chaoxing.com/ananas/status/{job['objectid']}?k={self.get_fid()}&flag=normal"
         try:
             resp = session.get(info_url, timeout=8, headers=headers)
         except RequestException as exc:
