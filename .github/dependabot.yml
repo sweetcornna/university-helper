@@ -9,6 +9,8 @@ updates:
     groups:
       python-minor:
         update-types: [minor, patch]
+        # Ruff also needs a matching pre-commit revision. Give it its own PR.
+        exclude-patterns: ["ruff"]
     labels: [dependencies, backend]
 
   - package-ecosystem: npm
