@@ -81,11 +81,14 @@ def test_upstream_release_fails_early_without_the_signing_key(tmp_path):
 
 def test_desktop_assets_get_ascii_names_and_no_per_job_latest_json():
     bundle = _desktop_step("Build & upload Tauri bundles")
-    pattern = bundle["with"]["assetNamePattern"]
+    pattern = bundle["with"]["releaseAssetNamePattern"]
 
-    assert pattern == "xuedao_[version]_[platform]_[arch][setup][ext]"
+    assert pattern == (
+        "${{ runner.os == 'Linux' && 'xuedao_[version]_[arch][ext]' "
+        "|| 'xuedao_[version]_[platform]_[arch][setup][ext]' }}"
+    )
     assert pattern.isascii()
-    assert bundle["with"]["includeUpdaterJson"] is False
+    assert bundle["with"]["uploadUpdaterJson"] is False
 
 
 def test_single_updater_manifest_job_gates_promotion_and_publish():

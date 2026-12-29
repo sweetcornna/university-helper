@@ -103,7 +103,7 @@ Earlier Linux releases through 1.7.0 also include the `linux_` prefix before the
 | Windows | `xuedao_<ver>_windows_x64-setup.exe`, `xuedao_<ver>_windows_x64.msi` | the same files |
 | Linux | `xuedao_<ver>_amd64.AppImage`, `xuedao_<ver>_amd64.deb` | the same files |
 
-The desktop builds do not write `latest.json` (`includeUpdaterJson: false`), because four matrix
+The desktop builds do not write `latest.json` (`uploadUpdaterJson: false`), because four matrix
 jobs writing it at the same time overwrite each other. The `updater-manifest` job runs
 `scripts/updater_manifest.py assemble` once instead. It:
 
