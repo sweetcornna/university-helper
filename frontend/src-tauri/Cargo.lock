@@ -129,9 +129,9 @@ dependencies = [
 
 [[package]]
 name = "block-buffer"
-version = "0.12.2"
+version = "0.12.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
+checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
 dependencies = [
  "hybrid-array",
 ]
@@ -221,9 +221,9 @@ dependencies = [
 
 [[package]]
 name = "cargo-platform"
-version = "0.3.3"
+version = "0.3.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dd0061da739915fae12ea00e16397555ed4371a6bb285431aab930f61b0aa4ba"
+checksum = "f0aa8ee19b1d5c1b18522f23aa3a3d34781aea3ea82de3332bbb588df666b2b7"
 dependencies = [
  "serde",
  "serde_core",
@@ -614,9 +614,9 @@ dependencies = [
 
 [[package]]
 name = "dom_query"
-version = "0.30.0"
+version = "0.30.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b35b4f772a1a8b88e5545a67c2d3a62a93d4edccc5a68f2145fe52e39c96d275"
+checksum = "8e6286eca0cd183d236fad42b846e59e925d6cba6e948173d0b2335531346c94"
 dependencies = [
  "bit-set",
  "cssparser",
@@ -1735,9 +1735,9 @@ dependencies = [
 
 [[package]]
 name = "libc"
-version = "0.2.191"
+version = "0.2.192"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 
 [[package]]
 name = "libdbus-sys"
@@ -1871,9 +1871,9 @@ dependencies = [
 
 [[package]]
 name = "muda"
-version = "0.22.2"
+version = "0.22.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3e7609cfd65ff44fcff6158e8213370778297a978c1bc0633be63a79b8900a73"
+checksum = "a5073c48b89ec3e90a41614d8cce4872454709a1247ff1dd7e78796fd7ff6343"
 dependencies = [
  "block2",
  "crossbeam-channel",
