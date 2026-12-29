@@ -38,6 +38,10 @@ line-length = 120
 target-version = "py311"
 extend-exclude = [".venv", "alembic/versions", "api"]
 
+[tool.ruff.format]
+# Leave existing string delimiters alone when upgrading the formatter.
+quote-style = "preserve"
+
 [tool.ruff.lint]
 select = [
     "E", "F", "W",   # pycodestyle + pyflakes

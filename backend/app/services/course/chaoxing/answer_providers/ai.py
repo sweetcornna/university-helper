@@ -102,7 +102,7 @@ class AI(Tiku):
                 "判断题答题。直接输出JSON，禁止解释、思考过程或Markdown。\n"
                 '格式：{"Answer": ["正确"]} 或 {"Answer": ["错误"]}'
             ),
-            "default": ('答题助手。直接输出JSON，禁止解释、思考过程或Markdown。\n格式：{"Answer": ["答案"]}'),
+            "default": ("答题助手。直接输出JSON，禁止解释、思考过程或Markdown。\n格式：{\"Answer\": [\"答案\"]}"),
         }
 
     def _build_client(self):

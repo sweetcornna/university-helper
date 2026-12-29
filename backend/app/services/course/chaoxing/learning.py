@@ -876,7 +876,7 @@ def process_chapter(
     当所有任务点成功完成时，如果 config 中提供了 chapter_done_callback，
     则回调通知外部（如 Web 端）更新进度统计。
     """
-    logger.info(f"当前章节: {point['title']}")
+    logger.info(f'当前章节: {point["title"]}')
 
     # 通知外部当前章节开始（用于前端显示当前正在学习的章节）
     if config is not None:
@@ -887,7 +887,7 @@ def process_chapter(
             except Exception as e:
                 logger.debug(f"调用 chapter_start_callback 时出错: {e}")
     if point["has_finished"]:
-        logger.info(f"章节：{point['title']} 已完成所有任务点")
+        logger.info(f'章节：{point["title"]} 已完成所有任务点')
         # 该章节在超星端已标记完成：必须计入"已完成章节"统计。learning_manager
         # 把所有章节(含已完成)都加进 total_chapters，而 completed_chapters 只在
         # chapter_done_callback 里累加；若此处直接 return 而不回调，预先完成的章节

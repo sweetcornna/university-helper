@@ -550,7 +550,7 @@ class ChaoxingLearningManager:
                     continue
                 self._append_task_log(
                     task_id,
-                    f'Studying {course_name} up to "{limited_points[-1].get("title", "")}" '
+                    f"Studying {course_name} up to \"{limited_points[-1].get('title', '')}\" "
                     f"({len(limited_points)}/{len(points)} chapters)",
                     "info",
                 )
