@@ -92,15 +92,16 @@ fixed and the workflow is retried.
 
 GitHub strips non-ASCII characters from asset names, which would reduce the product name 学道 to
 nothing and leave names like `_1.4.6_x64.dmg` that no signature can be matched to. The desktop job
-therefore names every asset with tauri-action's pattern
-`xuedao_[version]_[platform]_[arch][setup][ext]`, which gives:
+uses `xuedao_[version]_[platform]_[arch][setup][ext]` on macOS and Windows. The Linux job
+uses `xuedao_[version]_[arch][ext]` so the AppImage name omits the redundant platform.
+Earlier Linux releases through 1.7.0 also include the `linux_` prefix before the architecture.
 
 | Platform | Installer | Updater bundle (+ `.sig`) |
 |---|---|---|
 | macOS Apple Silicon | `xuedao_<ver>_darwin_aarch64.dmg` | `xuedao_<ver>_darwin_aarch64.app.tar.gz` |
 | macOS Intel | `xuedao_<ver>_darwin_x64.dmg` | `xuedao_<ver>_darwin_x64.app.tar.gz` |
 | Windows | `xuedao_<ver>_windows_x64-setup.exe`, `xuedao_<ver>_windows_x64.msi` | the same files |
-| Linux | `xuedao_<ver>_linux_amd64.AppImage`, `xuedao_<ver>_linux_amd64.deb` | the same files |
+| Linux | `xuedao_<ver>_amd64.AppImage`, `xuedao_<ver>_amd64.deb` | the same files |
 
 The desktop builds do not write `latest.json` (`includeUpdaterJson: false`), because four matrix
 jobs writing it at the same time overwrite each other. The `updater-manifest` job runs

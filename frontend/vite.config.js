@@ -50,13 +50,17 @@ export default defineConfig({
     },
   },
   build: {
-    rollupOptions: {
+    // Retain the browser support and lazy vendor bundles of the Vite 5 build.
+    target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          leaflet: ['leaflet'],
-          qr: ['jsqr'],
-          icons: ['lucide-react'],
+        codeSplitting: {
+          groups: [
+            { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|react-router-dom)[\\/]/ },
+            { name: 'leaflet', test: /node_modules[\\/]leaflet[\\/]/ },
+            { name: 'qr', test: /node_modules[\\/]jsqr[\\/]/ },
+            { name: 'icons', test: /node_modules[\\/]lucide-react[\\/]/ },
+          ],
         },
       },
     },

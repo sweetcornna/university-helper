@@ -26,7 +26,7 @@ University Helper 是一个校园辅助项目，后端用 FastAPI，前端用 Re
 | Windows 10/11 | `xuedao_<ver>_windows_x64-setup.exe` / `xuedao_<ver>_windows_x64.msi` | 未签名：SmartScreen 中点 **更多信息 → 仍要运行** |
 | macOS Apple Silicon | `xuedao_<ver>_darwin_aarch64.dmg` | 未签名：首次启动右键 App → **打开** |
 | macOS Intel | `xuedao_<ver>_darwin_x64.dmg` | 同样右键 → **打开** |
-| Linux | `xuedao_<ver>_linux_amd64.AppImage` / `.deb` | `chmod +x *.AppImage && ./*.AppImage` |
+| Linux | `xuedao_<ver>_amd64.AppImage` / `.deb` | `chmod +x *.AppImage && ./*.AppImage` |
 
 桌面端启动几秒后会去 GitHub 检查新版本。有新版本时，它会先弹窗显示版本号和更新说明，问你要不要更新。点「现在更新」会下载新版本并重启学道，正在跑的任务会中断；点「稍后」则等下次启动再提醒。自动更新需要发版时配置了 Tauri 签名密钥。上游仓库没有密钥时发版流程会直接失败，所以只有 fork 出来的构建可能没有自动更新。
 
@@ -186,7 +186,7 @@ curl -sS -w '\nHTTP %{http_code}\n' -X POST http://127.0.0.1:8080/api/v1/auth/re
 
 - Windows：`xuedao_<ver>_windows_x64-setup.exe`（或 `xuedao_<ver>_windows_x64.msi`）
 - macOS：`xuedao_<ver>_darwin_aarch64.dmg`（Apple Silicon）或 `xuedao_<ver>_darwin_x64.dmg`（Intel）
-- Linux：`xuedao_<ver>_linux_amd64.AppImage` 或 `xuedao_<ver>_linux_amd64.deb`
+- Linux：`xuedao_<ver>_amd64.AppImage` 或 `xuedao_<ver>_amd64.deb`
 
 macOS 提示 App 已损坏时，先把它移到 `/Applications`，再执行 `xattr -dr com.apple.quarantine "/Applications/学道.app"`。出问题时看 `desktop.log`：macOS 在 `~/Library/Logs/xyz.cornna.shuake/`，Windows 在 `%LOCALAPPDATA%\xyz.cornna.shuake\logs\`，Linux 在 `~/.local/share/xyz.cornna.shuake/logs/`。
 
@@ -213,7 +213,7 @@ scripts/        安装、测试、备份、部署脚本
 ## 技术栈
 
 - 后端：Python 3.11、FastAPI 0.115、Pydantic v2、psycopg2、PyJWT、bcrypt、Fernet 凭据加密
-- 前端：React 18、Vite 5、React Router 6、Tailwind CSS
+- 前端：React 18、Vite 8、React Router 6、Tailwind CSS
 - 桌面端：Tauri 2 外壳，内置 PyInstaller 打包的后端
 - 数据层：PostgreSQL 15
 - 部署：Docker / Docker Compose + nginx
@@ -224,8 +224,8 @@ scripts/        安装、测试、备份、部署脚本
 
 | 平台 | 支持范围 | 推荐方式 |
 |---|---|---|
-| Linux | 本地开发 + 生产部署 | Docker Engine + Compose、Python 3.11、Node 20 |
-| macOS | 本地开发 + 部署客户端 | Docker Desktop 或 Colima、Python 3.11、Node 20 |
+| Linux | 本地开发 + 生产部署 | Docker Engine + Compose、Python 3.11、Node 26 |
+| macOS | 本地开发 + 部署客户端 | Docker Desktop 或 Colima、Python 3.11、Node 26 |
 | Windows | 服务端（Docker Desktop）+ 部署客户端 | `scripts/deploy_server.ps1`（PowerShell）或 WSL2 + `deploy_server.sh` |
 | Android | 终端用户访问 | 在 Chrome/Edge 中安装 PWA；目前没有原生 APK |
 
@@ -316,11 +316,11 @@ docker compose -p university-helper -f docker-compose.release.yml logs --tail=80
 
 ### 手动部署（从源码构建）
 
-这种方式是宿主机 nginx 加源码目录里的 Compose，需要先装好 Docker Compose 和 Node.js 20（版本以 `.nvmrc` 为准）。`Dockerfile.server` 只构建后端，所以要先在宿主机上构建前端静态文件，再交给 nginx。
+这种方式是宿主机 nginx 加源码目录里的 Compose，需要先装好 Docker Compose 和 Node.js 26（版本以 `.nvmrc` 为准）。`Dockerfile.server` 只构建后端，所以要先在宿主机上构建前端静态文件，再交给 nginx。
 
 ```bash
 install -m 600 .env.example .env
-node --version              # 必须是 20.x
+node --version              # 必须是 26.x
 cd frontend && npm ci && npm run build
 cd ..                       # 回到仓库根目录
 docker compose -f docker-compose.server.yml -p university-helper up -d --build

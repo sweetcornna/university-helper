@@ -294,9 +294,9 @@ other new host, the quick start at the top is simpler.
 2. `mkdir -p /opt/university-helper && cd /opt/university-helper`
 3. `git clone <repo> .` or `rsync <source>/ ./` the source into the current directory (excluding `.env`, `node_modules`, `dist`, `__pycache__`).
 4. Create `/opt/university-helper/.env` by hand with real secrets (see above).
-5. Install Node.js 20 (the version in `.nvmrc`). From the repository root, build the SPA before starting the web container:
+5. Install Node.js 26 (the version in `.nvmrc`). From the repository root, build the SPA before starting the web container:
    ```bash
-   node --version  # must report 20.x
+   node --version  # must report 26.x
    cd frontend && npm ci && npm run build
    cd ..           # return to the repository root
    ```
@@ -671,9 +671,9 @@ app 直连端点和 `18082` 路径都要看。
 2. `mkdir -p /opt/university-helper && cd /opt/university-helper`
 3. `git clone <repo> .` 或用 `rsync <source>/ ./` 将源码同步到当前目录（排除 `.env`、`node_modules`、`dist`、`__pycache__`）。
 4. 在 `/opt/university-helper/.env` 中手动写入真实密钥（见上文）。
-5. 安装 Node.js 20（以 `.nvmrc` 为准）。在仓库根目录先构建前端，再启动 web 容器：
+5. 安装 Node.js 26（以 `.nvmrc` 为准）。在仓库根目录先构建前端，再启动 web 容器：
    ```bash
-   node --version  # 必须是 20.x
+   node --version  # 必须是 26.x
    cd frontend && npm ci && npm run build
    cd ..           # 回到仓库根目录
    ```

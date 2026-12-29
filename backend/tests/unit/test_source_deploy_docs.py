@@ -19,7 +19,8 @@ SERVER_BOOTSTRAP_BLOCKS = (
 )
 SITE_DEPLOYMENT_SECTION = REPO_ROOT / "site" / "wiki.html"
 BUILD_COMMAND = "cd frontend && npm ci && npm run build"
-NODE_20 = re.compile(r"\bNode(?:\.js)?\s+20\b", re.IGNORECASE)
+NODE_MAJOR = (REPO_ROOT / ".nvmrc").read_text(encoding="utf-8").strip()
+NODE_VERSION = re.compile(rf"\bNode(?:\.js)?\s+{re.escape(NODE_MAJOR)}\b", re.IGNORECASE)
 
 
 def _between(document: str, start_marker: str, end_marker: str) -> str:
@@ -50,7 +51,7 @@ def test_source_deployments_build_frontend_before_host_nginx_or_health_check():
         label = str(path.relative_to(REPO_ROOT))
         build_pos = block.find(BUILD_COMMAND)
         assert build_pos >= 0, f"{label} must build the SPA with npm ci before Compose"
-        assert NODE_20.search(block), f"{label} must require Node.js 20 for source builds"
+        assert NODE_VERSION.search(block), f"{label} must require Node.js {NODE_MAJOR} for source builds"
 
         return_to_root_pos = block.find("cd ..", build_pos + len(BUILD_COMMAND))
         assert return_to_root_pos >= 0, f"{label} must return to the repository root after building"

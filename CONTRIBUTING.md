@@ -68,7 +68,7 @@ Keep each PR to one feature or fix. If you find something worth refactoring whil
 
 ### JavaScript / React
 
-- ESLint + Prettier (configs in `frontend/.eslintrc.cjs` and `frontend/.prettierrc`).
+- ESLint + Prettier (configs in `frontend/eslint.config.js` and `frontend/.prettierrc`).
 - Functional components only, with hooks for state. There are no PropTypes because a TypeScript migration is planned.
 - Heavy widgets (Leaflet, jsQR, charts) must be `lazy()` imports so they stay out of the initial bundle.
 - API calls go through `frontend/src/utils/api.js`. Don't call `fetch` from a component.
@@ -125,7 +125,7 @@ scripts/                setup/test/backup/hotfix/deploy/release helpers
 
 ## Tooling
 
-- Python 3.11, Node 20 (see `.python-version` / `.nvmrc`).
+- Python 3.11, Node 26 (see `.python-version` / `.nvmrc`).
 - Docker Compose v2.
 - Rust stable, only for the desktop shell.
 - Optional: `age` for encrypted backups (`scripts/db_backup.sh`).
