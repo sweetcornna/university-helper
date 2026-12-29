@@ -96,6 +96,11 @@ uses `xuedao_[version]_[platform]_[arch][setup][ext]` on macOS and Windows. The 
 uses `xuedao_[version]_[arch][ext]` so the AppImage name omits the redundant platform.
 Earlier Linux releases through 1.7.0 also include the `linux_` prefix before the architecture.
 
+On Linux, `scripts/tauri_linux.sh` runs Tauri and sets the Debian control
+field `Package` to `xuedao` while keeping 学道 as the product name. When
+updater signing is enabled, the script signs the final Debian archive with
+the same key and version before the action uploads it.
+
 | Platform | Installer | Updater bundle (+ `.sig`) |
 |---|---|---|
 | macOS Apple Silicon | `xuedao_<ver>_darwin_aarch64.dmg` | `xuedao_<ver>_darwin_aarch64.app.tar.gz` |
