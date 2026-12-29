@@ -292,35 +292,9 @@ def _desktop_matrix_entries() -> list[dict[str, str]]:
 
 
 def _tauri_action_env_keys() -> set[str]:
-    lines = RELEASE_WORKFLOW.read_text().splitlines()
-    action_index = next(
-        i
-        for i, line in enumerate(lines)
-        if re.match(r"^\s*uses: tauri-apps/tauri-action@[0-9a-f]{40}\s+# v0$", line)
-    )
-    step_lines: list[str] = []
-
-    for line in lines[action_index + 1 :]:
-        if line.startswith("      - "):
-            break
-        step_lines.append(line)
-
-    env_keys: set[str] = set()
-    in_env = False
-    for line in step_lines:
-        if line.startswith("        env:"):
-            in_env = True
-            continue
-
-        if in_env and line.startswith("        ") and not line.startswith("          "):
-            break
-
-        if in_env and line.startswith("          ") and ":" in line:
-            key = line.strip().split(":", 1)[0]
-            if not key.startswith("#"):
-                env_keys.add(key)
-
-    return env_keys
+    steps = _parsed_workflow()["jobs"]["desktop"]["steps"]
+    bundle = next(step for step in steps if re.fullmatch(r"tauri-apps/tauri-action@[0-9a-f]{40}", step.get("uses", "")))
+    return set(bundle["env"])
 
 
 def _workflow_external_uses() -> list[tuple[Path, int, str]]:

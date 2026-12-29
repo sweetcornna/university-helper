@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Linux AppImages use a relative `.DirIcon` link so the icon works outside
+  the build machine. The AppImage and Debian package now end in
+  `_amd64.AppImage` and `_amd64.deb`; the updater uses the same filenames.
+
+### Changed
+- Source builds now use Node.js 26 and Vite 8.
+
 ## [1.7.0] - 2026-11-18
 
 ### Fixed

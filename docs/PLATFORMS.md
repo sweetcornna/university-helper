@@ -6,8 +6,8 @@ University Helper comes in two forms. The server edition is a web application (F
 
 | Platform | Supported use | Recommended path | Notes |
 |---|---|---|---|
-| Linux | Local development, production deployment, operations, desktop app | Docker Engine + Compose, Python 3.11, Node 20, Bash | The main target for servers. |
-| macOS | Local development, deployment client, desktop app | Docker Desktop or Colima, Python 3.11, Node 20, Bash | Use the same `scripts/setup.sh` flow as Linux. |
+| Linux | Local development, production deployment, operations, desktop app | Docker Engine + Compose, Python 3.11, Node 26, Bash | The main target for servers. |
+| macOS | Local development, deployment client, desktop app | Docker Desktop or Colima, Python 3.11, Node 26, Bash | Use the same `scripts/setup.sh` flow as Linux. |
 | Windows | Server (Docker Desktop), deployment client, desktop app | `scripts/deploy_server.ps1` (PowerShell), or WSL2 Ubuntu + Docker Desktop WSL integration | The PowerShell script covers pull, start and health check. Set up TLS on a Linux box or your own reverse proxy. |
 | Android | End-user app access | Install/open the PWA from Chrome/Edge at `https://shuake.cornna.xyz` | No native APK is shipped. Browser/PWA behavior depends on Android/browser version. |
 
@@ -20,7 +20,7 @@ Installers are attached to each [GitHub release](https://github.com/sweetcornna/
 | Windows 10/11 | `xuedao_<ver>_windows_x64-setup.exe` or `xuedao_<ver>_windows_x64.msi` |
 | macOS (Apple Silicon) | `xuedao_<ver>_darwin_aarch64.dmg` |
 | macOS (Intel) | `xuedao_<ver>_darwin_x64.dmg` |
-| Linux | `xuedao_<ver>_linux_amd64.AppImage` or `.deb` |
+| Linux | `xuedao_<ver>_amd64.AppImage` or `.deb` |
 
 The builds are not code-signed, so Windows SmartScreen and macOS Gatekeeper warn on first launch. The [README](../README.md) explains how to open them anyway.
 
@@ -34,7 +34,7 @@ make test
 
 ## macOS quick start
 
-Install Docker Desktop, Python 3.11, Node 20, and npm, then run:
+Install Docker Desktop, Python 3.11, Node 26, and npm, then run:
 
 ```bash
 bash scripts/setup.sh

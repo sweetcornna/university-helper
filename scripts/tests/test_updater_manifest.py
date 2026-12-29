@@ -93,10 +93,10 @@ def env(tmp_path: Path) -> dict:
         "darwin_x64.app.tar.gz",
         "windows_x64-setup.exe",
         "windows_x64.msi",
-        "linux_amd64.AppImage",
+        "amd64.AppImage",
     ):
         _add_bundle(release, f"xuedao_{VERSION}_{suffix}")
-    _add_bundle(release, f"xuedao_{VERSION}_linux_amd64.deb", signed=False)
+    _add_bundle(release, f"xuedao_{VERSION}_amd64.deb", signed=False)
     (release / f"xuedao_{VERSION}_darwin_aarch64.dmg").write_bytes(b"dmg")
 
     pubkey = base64.b64encode(f"untrusted comment: minisign public key: {KEY_ID}\nRWTEST\n".encode()).decode()
@@ -166,8 +166,8 @@ def test_assemble_writes_one_manifest_with_installer_keys_and_aliases(env):
     assert platforms["windows-x86_64"] == platforms["windows-x86_64-nsis"]
     assert platforms["windows-x86_64-nsis"]["url"] == f"{base}/xuedao_{VERSION}_windows_x64-setup.exe"
     assert platforms["darwin-x86_64-app"]["url"] == f"{base}/xuedao_{VERSION}_darwin_x64.app.tar.gz"
-    assert platforms["linux-x86_64-appimage"]["url"] == f"{base}/xuedao_{VERSION}_linux_amd64.AppImage"
-    sig = (env["release"] / f"xuedao_{VERSION}_linux_amd64.AppImage.sig").read_text(encoding="utf-8")
+    assert platforms["linux-x86_64-appimage"]["url"] == f"{base}/xuedao_{VERSION}_amd64.AppImage"
+    sig = (env["release"] / f"xuedao_{VERSION}_amd64.AppImage.sig").read_text(encoding="utf-8")
     assert platforms["linux-x86_64-appimage"]["signature"] == sig
     # An unsigned .deb is left out, and so is a bare linux-x86_64 fallback that
     # would hand an AppImage to a .deb install.
@@ -211,12 +211,12 @@ def test_signature_from_another_key_is_rejected(env):
 
 
 def test_tampered_bundle_is_rejected(env):
-    (env["release"] / f"xuedao_{VERSION}_linux_amd64.AppImage").write_bytes(b"tampered")
+    (env["release"] / f"xuedao_{VERSION}_amd64.AppImage").write_bytes(b"tampered")
 
     result = _assemble(env)
 
     assert result.returncode == 1
-    assert f"xuedao_{VERSION}_linux_amd64.AppImage: signature does not match" in result.stderr
+    assert f"xuedao_{VERSION}_amd64.AppImage: signature does not match" in result.stderr
 
 
 def test_failed_upload_fails_the_job(env):

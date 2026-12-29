@@ -203,7 +203,7 @@ jobs:
           VERSION: ${{ steps.meta.outputs.version }}
         run: bash scripts/set_version.sh "$VERSION"
 
-      - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
       - uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e # v4.3.0
 
       - name: Log in to GHCR
@@ -270,7 +270,7 @@ jobs:
           VERSION: ${{ steps.meta.outputs.version }}
         run: bash scripts/set_version.sh "$VERSION"
 
-      - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
       - uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e # v4.3.0
 
       - name: Log in to GHCR
@@ -337,9 +337,9 @@ jobs:
       # The SPA must be built BEFORE the sidecar: build_sidecar.sh requires
       # frontend/dist (it is gitignored / absent in a fresh CI checkout) and
       # PyInstaller embeds it via --add-data.
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "20"
+          node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: frontend/package-lock.json
 
@@ -408,7 +408,7 @@ jobs:
           fi
 
       - name: Build & upload Tauri bundles
-        uses: tauri-apps/tauri-action@84b9d35b5fc46c1e45415bdb6144030364f7ebc5 # v0
+        uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb # v1.0.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Updater signing (optional/free) — empty secrets ⇒ unsigned.
@@ -420,10 +420,10 @@ jobs:
           # The product name 学道 is not ASCII and GitHub strips it from asset
           # names, which used to leave files like "_1.4.6_x64.dmg" and broke the
           # updater. Name assets explicitly instead.
-          assetNamePattern: "xuedao_[version]_[platform]_[arch][setup][ext]"
+          releaseAssetNamePattern: ${{ runner.os == 'Linux' && 'xuedao_[version]_[arch][ext]' || 'xuedao_[version]_[platform]_[arch][setup][ext]' }}
           # Four matrix jobs writing latest.json race each other; the
           # updater-manifest job below writes it once.
-          includeUpdaterJson: false
+          uploadUpdaterJson: false
           args: >-
             --target ${{ matrix.rust_target }}
             ${{ steps.signing.outputs.updater == 'false' && '--config {"bundle":{"createUpdaterArtifacts":false}}' || '' }}

@@ -47,15 +47,15 @@ class Target:
     required: bool
 
 
-# Asset names come from tauri-action's assetNamePattern
-# "xuedao_[version]_[platform]_[arch][setup][ext]".
+# Keep these suffixes in sync with the tauri-action naming patterns in release.yml.
+# Linux uses [arch][ext] for both installers and their signatures.
 TARGETS = (
     Target("darwin-aarch64-app", "darwin_aarch64.app.tar.gz", True),
     Target("darwin-x86_64-app", "darwin_x64.app.tar.gz", True),
     Target("windows-x86_64-nsis", "windows_x64-setup.exe", True),
     Target("windows-x86_64-msi", "windows_x64.msi", False),
-    Target("linux-x86_64-appimage", "linux_amd64.AppImage", True),
-    Target("linux-x86_64-deb", "linux_amd64.deb", False),
+    Target("linux-x86_64-appimage", "amd64.AppImage", True),
+    Target("linux-x86_64-deb", "amd64.deb", False),
 )
 
 # The updater looks up "<os>-<arch>-<installer>" first and then "<os>-<arch>".

@@ -5,7 +5,7 @@
 ## 技术栈
 
 - React 18.2
-- Vite 5.0
+- Vite 8
 - TailwindCSS 3.3
 - React Router 6.30
 - Lucide React（图标）

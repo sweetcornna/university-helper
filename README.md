@@ -46,7 +46,7 @@ to register, you open it and start.
 | Windows 10/11 | `xuedao_<ver>_windows_x64-setup.exe` / `xuedao_<ver>_windows_x64.msi` | unsigned: SmartScreen → **More info → Run anyway** |
 | macOS (Apple Silicon) | `xuedao_<ver>_darwin_aarch64.dmg` | unsigned: right-click the app → **Open** on first launch |
 | macOS (Intel) | `xuedao_<ver>_darwin_x64.dmg` | same right-click → **Open** |
-| Linux | `xuedao_<ver>_linux_amd64.AppImage` / `.deb` | `chmod +x *.AppImage && ./*.AppImage` |
+| Linux | `xuedao_<ver>_amd64.AppImage` / `.deb` | `chmod +x *.AppImage && ./*.AppImage` |
 
 Every release has installers for all the platforms above. Signed updater
 artifacts and automatic updates are available only for releases where the
@@ -261,7 +261,7 @@ Download the file for the user's OS from the latest release, for example
 
 - Windows: `xuedao_<ver>_windows_x64-setup.exe` (or `xuedao_<ver>_windows_x64.msi`)
 - macOS: `xuedao_<ver>_darwin_aarch64.dmg` (Apple Silicon) or `xuedao_<ver>_darwin_x64.dmg` (Intel)
-- Linux: `xuedao_<ver>_linux_amd64.AppImage` or `xuedao_<ver>_linux_amd64.deb`
+- Linux: `xuedao_<ver>_amd64.AppImage` or `xuedao_<ver>_amd64.deb`
 
 If macOS says the app is damaged, move it to `/Applications` and run
 `xattr -dr com.apple.quarantine "/Applications/学道.app"`. When something goes
@@ -275,7 +275,7 @@ wrong, read `desktop.log` in `~/Library/Logs/xyz.cornna.shuake/` (macOS),
 - JWT-authenticated REST API on FastAPI 0.115, Pydantic v2 and psycopg2 connection pools.
 - Chaoxing sign-in and Fanya course automation.
 - Zhihuishu QR or password login, plus course task orchestration.
-- React 18 + Vite 5 + Tailwind SPA with route-level code splitting, lazy-loaded heavy widgets, a global error boundary and authenticated routes.
+- React 18 + Vite 8 + Tailwind SPA with route-level code splitting, lazy-loaded heavy widgets, a global error boundary and authenticated routes.
 - Hardened docker-compose: non-root runtime, multi-stage build, security headers, nginx rate limiting and encrypted backups.
 
 ## Repository layout
@@ -292,7 +292,7 @@ scripts/        setup / test / backup / hotfix-publish helpers
 ## Tech stack
 
 - Backend: Python 3.11, FastAPI 0.115, Pydantic v2, psycopg2, PyJWT, bcrypt, Fernet credential encryption
-- Frontend: React 18, Vite 5, React Router 6, Tailwind, lucide-react, leaflet
+- Frontend: React 18, Vite 8, React Router 6, Tailwind, lucide-react, leaflet
 - Desktop: Tauri 2 shell around a PyInstaller build of the backend
 - Data: PostgreSQL 15 (`max_connections=300`, `work_mem=8MB`)
 - Migrations: Alembic
@@ -311,8 +311,8 @@ included, can use a server through the browser or the installed PWA.
 
 | Platform | Status | Recommended path |
 |---|---|---|
-| Linux | Full local dev + production deployment | Docker Engine + Compose, Python 3.11, Node 20 |
-| macOS | Local dev + deploy client | Docker Desktop or Colima, Python 3.11, Node 20 |
+| Linux | Full local dev + production deployment | Docker Engine + Compose, Python 3.11, Node 26 |
+| macOS | Local dev + deploy client | Docker Desktop or Colima, Python 3.11, Node 26 |
 | Windows | Server (Docker Desktop) + deploy client | `scripts/deploy_server.ps1` (PowerShell) or WSL2 + `deploy_server.sh` |
 | Android | End-user client | Install the PWA from Chrome/Edge; there is no native APK |
 
@@ -436,12 +436,12 @@ says "Invalid host header". Add that address with `--allowed-hosts`, or to
 ### Manual (build from source)
 
 This path runs Compose from the source tree behind host nginx. Install Docker
-Compose and Node.js 20 (the version in `.nvmrc`) first. `Dockerfile.server`
+Compose and Node.js 26 (the version in `.nvmrc`) first. `Dockerfile.server`
 only builds the backend, so build the SPA on the host before nginx serves it.
 
 ```bash
 install -m 600 .env.example .env  # fill SECRET_KEY, POSTGRES_PASSWORD, CREDENTIAL_ENCRYPTION_KEY, CORS_ORIGINS
-node --version              # must report 20.x
+node --version              # must report 26.x
 cd frontend && npm ci && npm run build
 cd ..                       # return to the repository root
 docker compose -f docker-compose.server.yml -p university-helper up -d --build

@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - Docker + Docker Compose v2
-- Node.js 20 (see `.nvmrc`)
+- Node.js 26 (see `.nvmrc`)
 - Python 3.11 (see `.python-version`)
 - Git
 - Optional: `pre-commit`, `age` (for backups), `ruff` CLI, Rust stable (desktop shell only)
@@ -66,7 +66,7 @@ npm run build                # production build into dist/
 npm run build:analyze        # writes dist/stats.html (rollup-plugin-visualizer)
 ```
 
-Tech: React 18, Vite 5, React Router 6, Tailwind (CSS-var tokens, dark mode
+Tech: React 18, Vite 8, React Router 6, Tailwind (CSS-var tokens, dark mode
 via `.dark` class), Vitest + Testing-Library, ESLint (react · react-hooks ·
 jsx-a11y). There are no PropTypes; a TypeScript migration is planned.
 

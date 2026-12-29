@@ -201,7 +201,7 @@ npm run dev">复制</button></div>
       <p>
         这种方式使用 <code>docker-compose.server.yml</code> 和 <code>Dockerfile.server</code>。
         栈里没有 nginx 容器，TLS 终止和前端静态文件都由宿主机 nginx 负责。
-        先准备 Node.js 20（以仓库 <code>.nvmrc</code> 为准）；<code>Dockerfile.server</code>
+        先准备 Node.js 26（以仓库 <code>.nvmrc</code> 为准）；<code>Dockerfile.server</code>
         不构建前端，要先生成 <code>frontend/dist/</code>，再配置 nginx。
         完整说明见仓库里的 <a href="https://github.com/sweetcornna/university-helper/blob/main/docs/DEPLOYMENT.md" target="_blank" rel="noopener">docs/DEPLOYMENT.md</a>。
       </p>
@@ -217,7 +217,7 @@ docker compose -f docker-compose.server.yml -p university-helper up -d --build">
         <pre><code><span class="c-prompt">$</span> git clone https://github.com/sweetcornna/university-helper.git
 <span class="c-prompt">$</span> cd university-helper
 <span class="c-prompt">$</span> install -m 600 .env.example .env   <span class="c-comment"># 填 SECRET_KEY · POSTGRES_PASSWORD · CREDENTIAL_ENCRYPTION_KEY · CORS_ORIGINS</span>
-<span class="c-prompt">$</span> node --version          <span class="c-comment"># Node.js 20.x</span>
+<span class="c-prompt">$</span> node --version          <span class="c-comment"># Node.js 26.x</span>
 <span class="c-prompt">$</span> cd frontend &amp;&amp; npm ci &amp;&amp; npm run build
 <span class="c-prompt">$</span> cd ..                    <span class="c-comment"># 回到仓库根目录</span>
 <span class="c-prompt">$</span> docker compose -f docker-compose.server.yml -p university-helper up -d --build</code></pre>
@@ -226,7 +226,7 @@ docker compose -f docker-compose.server.yml -p university-helper up -d --build">
       <p>第一次部署按这个顺序检查：</p>
       <ol>
         <li>创建并填好 <code>.env</code>（变量见上一节），不要提交到仓库。</li>
-        <li>确认上面的 Node.js 20 构建已经完成，<code>frontend/dist/</code> 已经生成。</li>
+        <li>确认上面的 Node.js 26 构建已经完成，<code>frontend/dist/</code> 已经生成。</li>
         <li>运行 <code>docker compose … up -d --build</code> 启动服务。</li>
         <li>确认 <code>frontend/dist/</code> 已生成后，再配置宿主机 nginx：TLS 终止、<code>root frontend/dist;</code>、<code>/api/</code> 反代到 <code>http://127.0.0.1:8000</code>。</li>
         <li>验证：<code>curl -fsS http://127.0.0.1:8000/health</code>。返回里的 <code>schema</code> 是 <code>ok</code> 时才能正常注册。</li>
