@@ -186,7 +186,7 @@ jobs:
             PIP_INDEX_URL=https://pypi.org/simple
 
       - name: Trivy vulnerability scan
-        uses: aquasecurity/trivy-action@d2a0b60797ff03db6132bd4e2b293f9b37081297 # master
+        uses: aquasecurity/trivy-action@475ab18123c21804f6ef7a5d0f5c80d7f136cc78 # master
         with:
           image-ref: university-helper:ci
           format: table
