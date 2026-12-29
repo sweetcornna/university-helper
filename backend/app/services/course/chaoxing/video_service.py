@@ -104,7 +104,7 @@ class ChaoxingVideoService:
             "dtype": _type,
         }
 
-        _url = f"https://mooc1.chaoxing.com/mooc-ans/multimedia/log/a/" f"{_course['cpi']}/" f"{_dtoken}"
+        _url = f"https://mooc1.chaoxing.com/mooc-ans/multimedia/log/a/{_course['cpi']}/{_dtoken}"
 
         face_capture_enc = _job["videoFaceCaptureEnc"]
         att_duration = _job["attDuration"]
@@ -168,7 +168,7 @@ class ChaoxingVideoService:
     ) -> dict | None:
         self.rate_limiter.limit_rate(random_time=True, random_max=0.2)
         headers = gc.VIDEO_HEADERS if _type == "Video" else gc.AUDIO_HEADERS
-        info_url = f"https://mooc1.chaoxing.com/ananas/status/{job['objectid']}?" f"k={self._get_fid()}&flag=normal"
+        info_url = f"https://mooc1.chaoxing.com/ananas/status/{job['objectid']}?k={self._get_fid()}&flag=normal"
         try:
             resp = session.get(info_url, timeout=8, headers=headers)
         except RequestException as exc:

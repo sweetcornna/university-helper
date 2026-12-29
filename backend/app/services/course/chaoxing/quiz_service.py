@@ -124,7 +124,7 @@ def with_retry(max_retries=3, delay=1):
 
 def fill_answers_into_form(questions, is_save: bool):
     for q in questions["questions"]:
-        src = q.get(f'answerSource{q["id"]}', "")
+        src = q.get(f"answerSource{q['id']}", "")
         for key, val in q["answerField"].items():
             if not isinstance(key, str) or not key.startswith("answer"):
                 continue
@@ -133,7 +133,7 @@ def fill_answers_into_form(questions, is_save: bool):
             else:
                 questions[key] = val
 
-        answertype_key = f'answertype{q["id"]}'
+        answertype_key = f"answertype{q['id']}"
         if answertype_key in q["answerField"]:
             questions[answertype_key] = q["answerField"][answertype_key]
 
@@ -152,7 +152,7 @@ class QuizAnswerProcessor:
         answer = ""
         if not res:
             answer = random_answer(q, q["options"])
-            q[f'answerSource{q["id"]}'] = "random"
+            q[f"answerSource{q['id']}"] = "random"
         else:
             if q["type"] == "multiple":
                 options_list = multi_cut(q["options"], origin_html_content)
@@ -205,24 +205,24 @@ class QuizAnswerProcessor:
             if not answer:
                 logger.warning(f"找到答案但答案未能匹配 -> {res}\t随机选择答案")
                 answer = random_answer(q, q["options"])
-                q[f'answerSource{q["id"]}'] = "random"
+                q[f"answerSource{q['id']}"] = "random"
             else:
                 logger.info(f"成功获取到答案：{answer}")
-                q[f'answerSource{q["id"]}'] = "cover"
+                q[f"answerSource{q['id']}"] = "cover"
                 inc_found()
-        q["answerField"][f'answer{q["id"]}'] = answer
-        logger.info(f'{q["title"]} 填写答案为 {answer}')
+        q["answerField"][f"answer{q['id']}"] = answer
+        logger.info(f"{q['title']} 填写答案为 {answer}")
 
     def _fallback_random_answer(self, q):
         """当 handle_question 抛异常时，为该题填入随机答案，避免提交时该题留空。"""
         try:
             answer = random_answer(q, q.get("options", ""))
-            q[f'answerSource{q["id"]}'] = "random"
-            q.setdefault("answerField", {})[f'answer{q["id"]}'] = answer
+            q[f"answerSource{q['id']}"] = "random"
+            q.setdefault("answerField", {})[f"answer{q['id']}"] = answer
         except Exception as exc:  # noqa: BLE001 - 兜底，确保提交表单字段不缺失
             logger.error("生成随机兜底答案失败 (id={}): {}", q.get("id"), exc)
-            q.setdefault("answerField", {})[f'answer{q["id"]}'] = ""
-            q[f'answerSource{q["id"]}'] = "random"
+            q.setdefault("answerField", {})[f"answer{q['id']}"] = ""
+            q[f"answerSource{q['id']}"] = "random"
 
     def process_questions(self, questions, origin_html_content=""):
         total_questions = len(questions["questions"])
@@ -360,18 +360,18 @@ class ChaoxingQuizService:
         if res.status_code == 200:
             res_json = res.json()
             if res_json["status"]:
-                logger.info(f'{"提交" if questions["pyFlag"] == "" else "保存"}答题成功 -> {res_json["msg"]}')
+                logger.info(f"{'提交' if questions['pyFlag'] == '' else '保存'}答题成功 -> {res_json['msg']}")
             else:
                 msg = str(res_json.get("msg", ""))
                 if "已过期" in msg:
                     logger.warning(
-                        f'{"提交" if questions["pyFlag"] == "" else "保存"}答题失败(作业已过期，将跳过本作业) -> {msg}'
+                        f"{'提交' if questions['pyFlag'] == '' else '保存'}答题失败(作业已过期，将跳过本作业) -> {msg}"
                     )
                     return True
 
-                logger.error(f'{"提交" if questions["pyFlag"] == "" else "保存"}答题失败 -> {msg}')
+                logger.error(f"{'提交' if questions['pyFlag'] == '' else '保存'}答题失败 -> {msg}")
                 return False
         else:
-            logger.error(f'{"提交" if questions["pyFlag"] == "" else "保存"}答题失败 -> {res.text}')
+            logger.error(f"{'提交' if questions['pyFlag'] == '' else '保存'}答题失败 -> {res.text}")
             return False
         return True

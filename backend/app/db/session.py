@@ -100,7 +100,7 @@ RESERVED_TENANT_DB_NAMES = frozenset({"tenant_template"})
 
 def _validate_tenant_db_name(tenant_db_name: str) -> None:
     if not _TENANT_NAME_RE.match(tenant_db_name):
-        raise ValueError(f"Invalid tenant database name: {tenant_db_name!r}. " "Must match pattern: tenant_[a-z0-9]+")
+        raise ValueError(f"Invalid tenant database name: {tenant_db_name!r}. Must match pattern: tenant_[a-z0-9]+")
     if tenant_db_name in RESERVED_TENANT_DB_NAMES:
         raise ValueError(f"Reserved tenant database name: {tenant_db_name!r}")
 

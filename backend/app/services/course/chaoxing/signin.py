@@ -49,7 +49,7 @@ LOGIN_URL = "https://passport2.chaoxing.com/fanyalogin"
 COURSE_LIST_URL = "https://mooc2-ans.chaoxing.com/mooc2-ans/visit/courselistdata"
 INTERACTION_URL = "https://mooc2-ans.chaoxing.com/mooc2-ans/visit/interaction"
 COURSE_LIST_REFERER = (
-    "https://mooc2-ans.chaoxing.com/mooc2-ans/visit/interaction" "?moocDomain=https://mooc1-1.chaoxing.com/mooc-ans"
+    "https://mooc2-ans.chaoxing.com/mooc2-ans/visit/interaction?moocDomain=https://mooc1-1.chaoxing.com/mooc-ans"
 )
 ACTIVE_LIST_URL = "https://mobilelearn.chaoxing.com/v2/apis/active/student/activelist"
 PPT_ACTIVE_INFO_URL = "https://mobilelearn.chaoxing.com/v2/apis/active/getPPTActiveInfo"

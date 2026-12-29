@@ -35,7 +35,7 @@ class ChaoxingMediaService:
             "userid": _job["property"]["userid"],
             "isdrag": _job["property"]["isdrag"],
             "enc": md5(
-                f'[{_job["property"]["userid"]}][{_course["cpi"]}][{_job["jobid"]}][{_job["objectid"]}][{play_time * MILLISECONDS_MULTIPLIER}][d_yHJ!$pdA~5][{duration * MILLISECONDS_MULTIPLIER}][0_{duration}]'.encode()
+                f"[{_job['property']['userid']}][{_course['cpi']}][{_job['jobid']}][{_job['objectid']}][{play_time * MILLISECONDS_MULTIPLIER}][d_yHJ!$pdA~5][{duration * MILLISECONDS_MULTIPLIER}][0_{duration}]".encode()
             ).hexdigest(),
             "rt": _job["property"]["rt"],
             "dtype": _job["property"]["dtype"],
@@ -63,7 +63,7 @@ class ChaoxingMediaService:
     ) -> dict | None:
         self.rate_limiter.limit_rate(random_time=True, random_max=0.2)
         headers = gc.VIDEO_HEADERS if _type == "Video" else gc.AUDIO_HEADERS
-        info_url = f"https://mooc1.chaoxing.com/ananas/status/{job['objectid']}?" f"k={self.get_fid()}&flag=normal"
+        info_url = f"https://mooc1.chaoxing.com/ananas/status/{job['objectid']}?k={self.get_fid()}&flag=normal"
         try:
             resp = session.get(info_url, timeout=8, headers=headers)
         except RequestException as exc:

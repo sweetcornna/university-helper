@@ -132,7 +132,7 @@ try:
     fonthash_dao = FontHashDAO()
 except Exception as e:
     logger.warning(
-        "初始化字体哈希数据失败，加密字体解码功能将退化为原样返回 " f"(缺少 resource/font_map_table.json) - {e}"
+        f"初始化字体哈希数据失败，加密字体解码功能将退化为原样返回 (缺少 resource/font_map_table.json) - {e}"
     )
     fonthash_dao = FontHashDAO.__new__(FontHashDAO)
     fonthash_dao.char_map = {}
